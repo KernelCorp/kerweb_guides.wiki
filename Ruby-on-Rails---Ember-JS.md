@@ -247,6 +247,16 @@ link-to это компонент (о них чуть позже) который
 @route 'articles', ->
   @route 'new'
 ```
+Изменяем содержимое routes/articles/new.coffee
+```coffeescript
+`import Ember from 'ember'`
+ArticlesNewRoute = Ember.Route.extend
+  model: ->
+    @store.createRecord 'article'
+
+
+`export default ArticlesNewRoute`
+```
 
 2. Перезапусти сервере и откроем вкладку routes в ember inspector. Мы увидим, что кроме роута new внутри articles еще созадалась целая куча непонятной субстанции:
 - articles.index - Попадаем и туда если location = /articles
@@ -292,4 +302,7 @@ ArticlesNewController = Ember.Controller.extend
       @model.save().then => @transitionToRoute 'articles'
 `export default ArticlesNewController`
 ```
-Что происходит??? При нажатии на кнопку сабмит формы генерируется экшен save. Находится для него обработчик в контроллере. В обработчике вызывается  
+Что происходит??? При нажатии на кнопку сабмит формы генерируется экшен save. Находится для него обработчик в контроллере. В обработчике вызывается метод save, который отравляетс ajax запрос на создание статьи и возвращает promise. Ну и при успешном создании мы редиректим пользователя на спиок всех статей. 
+
+**Упражнение**
+Реализовать страницы редактирования и отображение статьи, а также добавить возможность удаления.
