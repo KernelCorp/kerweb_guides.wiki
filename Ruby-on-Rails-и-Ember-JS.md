@@ -208,7 +208,7 @@ ArticlesRoute = Ember.Route.extend
 
 `export default ArticlesRoute`
 ```
-Про непонятные слова import & export читать стандарт ECMAScript 6.
+Про непонятные слова import & export читать стандарт [ECMAScript 6] (https://ru.wikipedia.org/wiki/ECMAScript).
 
  Заметим следующее:
  - За выборку данных, в отличие от рельсов, отвечает не класс модели, а отдельный объект store, который в свою очередь работает с нужным адаптером. В силу этого, модели в эмбере не нарушают 1 принцип SOLID.
