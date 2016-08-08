@@ -116,7 +116,7 @@ end
 Написать спеки и реализовать методы show update destroy
 
 ### Настраиваем правила сериализации:
-Из коробки для сериализации в rails используется jbuilder. Мы же будем использовать альтернативный вариант [ActiveModelSerializer] (https://github.com/rails-api/active_model_serializers)
+Из коробки для сериализации в rails используется jbuilder. Мы же будем использовать альтернативный вариант [ActiveModelSerializer] (https://github.com/rails-api/active_model_serializers) версии 0.8
 
 ### Генерируем сериалайзер для статей:
 `rails g serializer Article title:string body:text`
